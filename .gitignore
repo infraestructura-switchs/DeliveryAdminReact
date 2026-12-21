@@ -1,0 +1,31 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env*
+*.log
+*.pem
+*.key
+
+# Local configuration and generated outputs
+.env
+.env.*
+!.env.example
+.secrets/
+node_modules/
+dist/
+dist-test/
+.vite-cache/
+playwright-report/
+test-results/
+
+__pycache__/
+*.pyc
+
+# Generated evidence and database backups
+/artifacts/
+*.dump
+*.bak
+*.sql.gz
+*.pem
+*.key

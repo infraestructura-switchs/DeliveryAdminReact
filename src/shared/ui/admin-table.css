@@ -1,0 +1,20 @@
+.admin-table, .admin-table-scroll { min-width: 0; max-width: 100%; }
+.admin-table-scroll { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 10px; }
+.admin-table-scroll:focus-visible, .admin-table button:focus-visible { outline: 2px solid #7420ad; outline-offset: 2px; }
+.admin-table table { border-collapse: collapse; width: 100%; min-width: 850px; font-size: 14px; line-height: 1.45; text-align: left; }
+.admin-table th { background: #f0eef7; color: #30294b; font-weight: 700; white-space: nowrap; }
+.admin-table th, .admin-table td { padding: 14px 16px; vertical-align: middle; font-size: 14px; line-height: 1.45; }
+.admin-table td { border-bottom: 1px solid #e5e1ee; color: #29243e; white-space: nowrap; }
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+.admin-table-sort { color: inherit; background: transparent; border: 0; padding: 0; font: inherit; cursor: pointer; text-align: left; }
+.admin-table-status { display: inline-flex; align-items: center; border-radius: 20px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+.admin-table-status[data-state="published"] { color: #185b3c; background: #e4f4eb; }
+.admin-table-status[data-state="unpublished"] { color: #514b65; background: #eceaf2; }
+.admin-table .rate-actions { display: flex; gap: 8px; }
+.admin-table .rate-actions button { min-height: 34px; border: 1px solid #d8cfe6; border-radius: 8px; padding: 5px 10px; background: #fff; color: #59516c; font: inherit; font-size: 13px; }
+.admin-table-hint { display: none; color: #59516c; font-size: 13px; margin: 0 0 8px; }
+@media (max-width: 850px) {
+  .admin-table-hint { display: block; }
+  .admin-table th, .admin-table td { padding: 13px 14px; }
+  .rates-page, .rates-panel, .main-shell { min-width: 0; }
+}

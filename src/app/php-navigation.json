@@ -1,0 +1,643 @@
+{
+    "1": {
+        "quick": [
+            {
+                "label": "Nuevo pedido",
+                "labelEn": "New order",
+                "href": "add_orders.php",
+                "icon": "ft-plus"
+            },
+            {
+                "label": "Tablero visual",
+                "labelEn": "Kanban Board",
+                "href": "order_board.php",
+                "icon": "ft-columns"
+            },
+            {
+                "label": "Pedidos Pendientes",
+                "labelEn": "Pending Orders",
+                "href": "order.php",
+                "icon": "ft-clock"
+            }
+        ],
+        "groups": [
+            {
+                "label": "Inicio",
+                "labelEn": "Home",
+                "id": "home",
+                "open": true,
+                "items": [
+                    {
+                        "label": "Tablero",
+                        "labelEn": "Dashboard",
+                        "href": "dashboard.php",
+                        "icon": "ft-airplay"
+                    }
+                ]
+            },
+            {
+                "label": "Pedidos",
+                "labelEn": "Orders",
+                "id": "orders",
+                "open": true,
+                "items": [
+                    {
+                        "label": "Pedidos Completados",
+                        "labelEn": "Completed Orders",
+                        "href": "orders.php",
+                        "icon": "ft-check-circle"
+                    },
+                    {
+                        "label": "Mapa de pedidos",
+                        "labelEn": "Orders map",
+                        "href": "orders_map.php",
+                        "icon": "ft-map"
+                    },
+                    {
+                        "label": "Reportes",
+                        "labelEn": "Reports",
+                        "href": "reports.php",
+                        "icon": "ft-bar-chart"
+                    },
+                    {
+                        "label": "Informe de comisiones",
+                        "labelEn": "Commission report",
+                        "href": "commission_report.php",
+                        "icon": "ft-trending-up"
+                    },
+                    {
+                        "label": "Exportar Pedidos",
+                        "labelEn": "Export Orders",
+                        "href": "excel.php",
+                        "icon": "ft-download"
+                    },
+                    {
+                        "label": "Motivos de incidencias de pedidos",
+                        "labelEn": "Order issue reasons",
+                        "href": "order_issue_reason_list.php",
+                        "icon": "ft-alert-circle"
+                    }
+                ]
+            },
+            {
+                "label": "Repartidores",
+                "labelEn": "Riders",
+                "id": "riders",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Lista de Repartidores",
+                        "labelEn": "Delivery Boy List",
+                        "href": "riderlist.php",
+                        "icon": "fa fa-motorcycle"
+                    },
+                    {
+                        "label": "Mapa de repartidores",
+                        "labelEn": "Riders map",
+                        "href": "riders_map.php",
+                        "icon": "ft-map-pin"
+                    },
+                    {
+                        "label": "Agregar Repartidor",
+                        "labelEn": "Add Delivery Boy",
+                        "href": "add_rider.php",
+                        "icon": "ft-user-plus"
+                    },
+                    {
+                        "label": "Distancia entre repartidor",
+                        "labelEn": "Rider distance",
+                        "href": "distance_rider_order.php",
+                        "icon": "ft-navigation"
+                    },
+                    {
+                        "label": "Excepciones de tope",
+                        "labelEn": "Order limit exceptions",
+                        "href": "rider_order_cap_exceptions.php",
+                        "icon": "ft-alert-triangle"
+                    },
+                    {
+                        "label": "Validación de recargas",
+                        "labelEn": "Recharge validation",
+                        "href": "recharge_deliveryboy.php",
+                        "icon": "fa fa-money"
+                    },
+                    {
+                        "label": "Libro del repartidor",
+                        "labelEn": "Rider ledger",
+                        "href": "rider_ledger.php",
+                        "icon": "fa fa-book"
+                    },
+                    {
+                        "label": "Caja de repartidores",
+                        "labelEn": "Rider cash register",
+                        "href": "cash_register_sessions.php",
+                        "icon": "ft-credit-card"
+                    }
+                ]
+            },
+            {
+                "label": "Catálogo",
+                "labelEn": "Catalog",
+                "id": "catalog",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Lista de Productos",
+                        "labelEn": "Product List",
+                        "href": "productlist.php",
+                        "icon": "ft-package"
+                    },
+                    {
+                        "label": "Agregar producto",
+                        "labelEn": "Add Product",
+                        "href": "product.php",
+                        "icon": "ft-plus-circle"
+                    },
+                    {
+                        "label": "Importar Producto",
+                        "labelEn": "Import Product",
+                        "href": "import.php",
+                        "icon": "ft-upload"
+                    },
+                    {
+                        "label": "Lista de Categorías",
+                        "labelEn": "Category List",
+                        "href": "categorylist.php",
+                        "icon": "ft-list"
+                    },
+                    {
+                        "label": "Lista de Subcategorías",
+                        "labelEn": "Subcategory List",
+                        "href": "subcategorylist.php",
+                        "icon": "ft-layers"
+                    },
+                    {
+                        "label": "Lista de Franjas Horarias",
+                        "labelEn": "Timeslot List",
+                        "href": "tlist.php",
+                        "icon": "ft-clock"
+                    }
+                ]
+            },
+            {
+                "label": "Cobertura",
+                "labelEn": "Coverage",
+                "id": "coverage",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Lista de tarifas por area",
+                        "labelEn": "Area List",
+                        "href": "alist.php",
+                        "icon": "ft-map"
+                    },
+                    {
+                        "label": "Tarifas por ciudad",
+                        "labelEn": "City rates",
+                        "href": "rate_city_list.php",
+                        "icon": "ft-map-pin"
+                    },
+                    {
+                        "label": "Tarifas por barrio",
+                        "labelEn": "Neighborhood rates",
+                        "href": "rate_neighborhood_list.php",
+                        "icon": "ft-map-pin"
+                    },
+                    {
+                        "label": "Tarifas de destino",
+                        "labelEn": "Destination rates",
+                        "href": "rate_destination_list.php",
+                        "icon": "ft-map-pin"
+                    }
+                ]
+            },
+            {
+                "label": "Aliados",
+                "labelEn": "Partners",
+                "id": "partners",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Lista de Aliados",
+                        "labelEn": "Ally List",
+                        "href": "ally_list.php",
+                        "icon": "fa fa-handshake"
+                    },
+                    {
+                        "label": "Agregar Aliado",
+                        "labelEn": "Add Ally",
+                        "href": "add_ally.php",
+                        "icon": "ft-plus-circle"
+                    },
+                    {
+                        "label": "Direcciones de aliados",
+                        "labelEn": "Ally addresses",
+                        "href": "ally_address.php",
+                        "icon": "ft-map-pin"
+                    },
+                    {
+                        "label": "Aliado por caja",
+                        "labelEn": "Ally by box",
+                        "href": "master_detail_ally_box.php",
+                        "icon": "fa fa-box"
+                    },
+                    {
+                        "label": "Lista de Tipos de Caja",
+                        "labelEn": "Delivery Box Type List",
+                        "href": "delivery_box_type_list.php",
+                        "icon": "fa fa-box-open"
+                    }
+                ]
+            },
+            {
+                "label": "Clientes",
+                "labelEn": "Customers",
+                "id": "customers",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Cliente",
+                        "labelEn": "Customer",
+                        "href": "user.php",
+                        "icon": "ft-users"
+                    },
+                    {
+                        "label": "Calificación del Cliente",
+                        "labelEn": "Customer Rating",
+                        "href": "orderrate.php",
+                        "icon": "ft-star"
+                    },
+                    {
+                        "label": "Comentarios",
+                        "labelEn": "Feedback",
+                        "href": "feed.php",
+                        "icon": "ft-message-square"
+                    },
+                    {
+                        "label": "Lista de Notificaciones",
+                        "labelEn": "Notification List",
+                        "href": "templatelist.php",
+                        "icon": "ft-bell"
+                    }
+                ]
+            },
+            {
+                "label": "Sistema",
+                "labelEn": "System",
+                "id": "system",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Usuarios del panel",
+                        "labelEn": "Panel users",
+                        "href": "admin_list.php",
+                        "icon": "ft-shield"
+                    },
+                    {
+                        "label": "Usuarios y seguridad",
+                        "labelEn": "Users and security",
+                        "href": "security_users.php",
+                        "icon": "ft-lock"
+                    },
+                    {
+                        "label": "Configuraciones",
+                        "labelEn": "Settings",
+                        "href": "setting.php",
+                        "icon": "ft-settings"
+                    },
+                    {
+                        "label": "Monedas",
+                        "labelEn": "Currencies",
+                        "href": "currency_list.php",
+                        "icon": "fa fa-dollar"
+                    },
+                    {
+                        "label": "Denominaciones",
+                        "labelEn": "Denominations",
+                        "href": "denomination_list.php",
+                        "icon": "fa fa-money"
+                    },
+                    {
+                        "label": "Documentos de identificación",
+                        "labelEn": "Identification documents",
+                        "href": "identification_document_list.php",
+                        "icon": "ft-credit-card"
+                    },
+                    {
+                        "label": "Lista de Pagos",
+                        "labelEn": "Payment List",
+                        "href": "payment_list.php",
+                        "icon": "fa fa-credit-card"
+                    }
+                ]
+            },
+            {
+                "label": "Atención PQR",
+                "labelEn": "PQR support",
+                "id": "pqr",
+                "open": false,
+                "items": [
+                    {
+                        "label": "PQR",
+                        "labelEn": "PQR",
+                        "href": "pqr_list.php",
+                        "icon": "ft-message-square"
+                    },
+                    {
+                        "label": "Tipos de PQR",
+                        "labelEn": "PQR types",
+                        "href": "pqr_type_list.php",
+                        "icon": "ft-list"
+                    }
+                ]
+            }
+        ]
+    },
+    "2": {
+        "quick": [],
+        "groups": [
+            {
+                "label": "Catálogo",
+                "labelEn": "Catalog",
+                "id": "catalog",
+                "open": true,
+                "items": [
+                    {
+                        "label": "Lista de Categorías",
+                        "labelEn": "Category List",
+                        "href": "categorylist.php",
+                        "icon": "ft-list"
+                    },
+                    {
+                        "label": "Lista de Subcategorías",
+                        "labelEn": "Subcategory List",
+                        "href": "subcategorylist.php",
+                        "icon": "ft-layers"
+                    },
+                    {
+                        "label": "Lista de Productos",
+                        "labelEn": "Product List",
+                        "href": "productlist.php",
+                        "icon": "ft-package"
+                    }
+                ]
+            },
+            {
+                "label": "Aliados",
+                "labelEn": "Partners",
+                "id": "partners",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Lista de Aliados",
+                        "labelEn": "Ally List",
+                        "href": "ally_list.php",
+                        "icon": "fa fa-handshake"
+                    }
+                ]
+            }
+        ]
+    },
+    "3": {
+        "quick": [],
+        "groups": [
+            {
+                "label": "Cobertura",
+                "labelEn": "Coverage",
+                "id": "coverage",
+                "open": true,
+                "items": [
+                    {
+                        "label": "Lista de tarifas por area",
+                        "labelEn": "Area List",
+                        "href": "alist.php",
+                        "icon": "ft-map"
+                    },
+                    {
+                        "label": "Tarifas por ciudad",
+                        "labelEn": "City rates",
+                        "href": "rate_city_list.php",
+                        "icon": "ft-map-pin"
+                    },
+                    {
+                        "label": "Tarifas por barrio",
+                        "labelEn": "Neighborhood rates",
+                        "href": "rate_neighborhood_list.php",
+                        "icon": "ft-map-pin"
+                    },
+                    {
+                        "label": "Tarifas de destino",
+                        "labelEn": "Destination rates",
+                        "href": "rate_destination_list.php",
+                        "icon": "ft-map-pin"
+                    }
+                ]
+            }
+        ]
+    },
+    "4": {
+        "quick": [
+            {
+                "label": "Nuevo pedido",
+                "labelEn": "New order",
+                "href": "add_orders.php",
+                "icon": "ft-plus"
+            },
+            {
+                "label": "Tablero visual",
+                "labelEn": "Kanban Board",
+                "href": "order_board.php",
+                "icon": "ft-columns"
+            },
+            {
+                "label": "Pedidos Pendientes",
+                "labelEn": "Pending Orders",
+                "href": "order.php",
+                "icon": "ft-clock"
+            }
+        ],
+        "groups": [
+            {
+                "label": "Inicio",
+                "labelEn": "Home",
+                "id": "home",
+                "open": true,
+                "items": [
+                    {
+                        "label": "Tablero",
+                        "labelEn": "Dashboard",
+                        "href": "dashboard.php",
+                        "icon": "ft-airplay"
+                    }
+                ]
+            },
+            {
+                "label": "Pedidos",
+                "labelEn": "Orders",
+                "id": "orders",
+                "open": true,
+                "items": [
+                    {
+                        "label": "Pedidos Completados",
+                        "labelEn": "Completed Orders",
+                        "href": "orders.php",
+                        "icon": "ft-check-circle"
+                    },
+                    {
+                        "label": "Mapa de pedidos",
+                        "labelEn": "Orders map",
+                        "href": "orders_map.php",
+                        "icon": "ft-map"
+                    },
+                    {
+                        "label": "Reportes",
+                        "labelEn": "Reports",
+                        "href": "reports.php",
+                        "icon": "ft-bar-chart"
+                    },
+                    {
+                        "label": "Informe de comisiones",
+                        "labelEn": "Commission report",
+                        "href": "commission_report.php",
+                        "icon": "ft-trending-up"
+                    },
+                    {
+                        "label": "Exportar Pedidos",
+                        "labelEn": "Export Orders",
+                        "href": "excel.php",
+                        "icon": "ft-download"
+                    }
+                ]
+            },
+            {
+                "label": "Repartidores",
+                "labelEn": "Riders",
+                "id": "riders",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Lista de Repartidores",
+                        "labelEn": "Delivery Boy List",
+                        "href": "riderlist.php",
+                        "icon": "fa fa-motorcycle"
+                    },
+                    {
+                        "label": "Mapa de repartidores",
+                        "labelEn": "Riders map",
+                        "href": "riders_map.php",
+                        "icon": "ft-map-pin"
+                    },
+                    {
+                        "label": "Agregar Repartidor",
+                        "labelEn": "Add Delivery Boy",
+                        "href": "add_rider.php",
+                        "icon": "ft-user-plus"
+                    },
+                    {
+                        "label": "Distancia entre repartidor",
+                        "labelEn": "Rider distance",
+                        "href": "distance_rider_order.php",
+                        "icon": "ft-navigation"
+                    },
+                    {
+                        "label": "Excepciones de tope",
+                        "labelEn": "Order limit exceptions",
+                        "href": "rider_order_cap_exceptions.php",
+                        "icon": "ft-alert-triangle"
+                    },
+                    {
+                        "label": "Validación de recargas",
+                        "labelEn": "Recharge validation",
+                        "href": "recharge_deliveryboy.php",
+                        "icon": "fa fa-money"
+                    },
+                    {
+                        "label": "Libro del repartidor",
+                        "labelEn": "Rider ledger",
+                        "href": "rider_ledger.php",
+                        "icon": "fa fa-book"
+                    },
+                    {
+                        "label": "Caja de repartidores",
+                        "labelEn": "Rider cash register",
+                        "href": "cash_register_sessions.php",
+                        "icon": "ft-credit-card"
+                    }
+                ]
+            },
+            {
+                "label": "Clientes",
+                "labelEn": "Customers",
+                "id": "customers",
+                "open": false,
+                "items": [
+                    {
+                        "label": "Cliente",
+                        "labelEn": "Customer",
+                        "href": "user.php",
+                        "icon": "ft-users"
+                    }
+                ]
+            },
+            {
+                "label": "Atención PQR",
+                "labelEn": "PQR support",
+                "id": "pqr",
+                "open": false,
+                "items": [
+                    {
+                        "label": "PQR",
+                        "labelEn": "PQR",
+                        "href": "pqr_list.php",
+                        "icon": "ft-message-square"
+                    }
+                ]
+            }
+        ]
+    },
+    "ui": {
+        "Panel operativo": "Operations dashboard",
+        "Pendientes": "Pending",
+        "Asignados": "Assigned",
+        "En proceso": "In progress",
+        "Repartidores en línea": "Riders online",
+        "Recargas por validar": "Recharges to validate",
+        "Completados": "Completed",
+        "Cancelados": "Cancelled",
+        "Ventas totales": "Ventas totales",
+        "Cola activa": "Active queue",
+        "Ver todas": "View all",
+        "Lista": "List",
+        "Nuevo pedido": "New order",
+        "Tablero visual": "Kanban Board",
+        "Ver cola": "View queue",
+        "Perfil": "Profile",
+        "Usuarios del panel": "Panel users",
+        "Configuraciones": "Settings",
+        "Cerrar sesión": "Logout",
+        "Iniciar sesión": "Login",
+        "Correo Electrónico": "Email",
+        "Contraseña": "Password",
+        "Español": "Spanish",
+        "Inglés": "English"
+    },
+    "5": {
+        "quick": [],
+        "groups": [
+            {
+                "label": "Atención PQR",
+                "labelEn": "PQR support",
+                "id": "pqr",
+                "open": true,
+                "items": [
+                    {
+                        "label": "PQR",
+                        "labelEn": "PQR",
+                        "href": "pqr_list.php",
+                        "icon": "ft-message-square"
+                    }
+                ]
+            }
+        ]
+    }
+}

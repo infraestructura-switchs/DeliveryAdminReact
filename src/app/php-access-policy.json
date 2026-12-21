@@ -1,0 +1,90 @@
+{
+  "1": {
+    "full": true,
+    "pages": [
+      "pqr_list.php",
+      "pqr_case.php",
+      "pqr_type_list.php",
+      "pqr_type.php"
+    ],
+    "home": "dashboard.php"
+  },
+  "2": {
+    "full": false,
+    "pages": [
+      "categorylist.php",
+      "category.php",
+      "subcategorylist.php",
+      "subcategory.php",
+      "productlist.php",
+      "product.php",
+      "import.php",
+      "getsub.php",
+      "ally_list.php",
+      "profile.php",
+      "logout.php"
+    ],
+    "home": "ally_list.php"
+  },
+  "3": {
+    "full": false,
+    "pages": [
+      "alist.php",
+      "area.php",
+      "rate_city_list.php",
+      "add_rate_city.php",
+      "rate_neighborhood_list.php",
+      "add_rate_neighborhood.php",
+      "rate_destination_list.php",
+      "add_rate_destination.php",
+      "profile.php",
+      "logout.php"
+    ],
+    "home": "rate_city_list.php"
+  },
+  "4": {
+    "full": false,
+    "pages": [
+      "dashboard.php",
+      "add_orders.php",
+      "order_board.php",
+      "order.php",
+      "orders.php",
+      "orders_map.php",
+      "reports.php",
+      "commission_report.php",
+      "excel.php",
+      "assign_delivery_boy.php",
+      "view_order.php",
+      "pdata.php",
+      "add_rider.php",
+      "riderlist.php",
+      "riders_map.php",
+      "distance_rider_order.php",
+      "recharge_deliveryboy.php",
+      "user.php",
+      "address.php",
+      "profile.php",
+      "logout.php",
+      "cash_register_sessions.php",
+      "cash_register_session.php",
+      "rider_ledger.php",
+      "rider_order_cap_exceptions.php",
+      "distance_rider_order.php",
+      "pqr_list.php",
+      "pqr_case.php"
+    ],
+    "home": "dashboard.php"
+  },
+  "5": {
+    "full": false,
+    "pages": [
+      "pqr_list.php",
+      "pqr_case.php",
+      "view_order.php",
+      "profile.php",
+      "logout.php"
+    ],
+    "home": "pqr_list.php"
+  }
+}

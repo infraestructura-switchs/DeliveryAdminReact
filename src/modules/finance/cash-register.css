@@ -1,0 +1,5 @@
+.cash-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cash-metrics .metric-value, .cash-detail-metrics .metric-value { overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  .cash-metrics { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+}

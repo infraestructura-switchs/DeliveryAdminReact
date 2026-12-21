@@ -1,0 +1,30 @@
+.metric { text-decoration: none; color: inherit; }
+.metric-copy { min-width: 0; display: grid; gap: 3px; position: relative; z-index: 1; }
+.metric-copy p { margin: 0; }
+.metric-copy .metric-value { display: block; }
+.operation-grid { align-items: start; }
+.operation-grid .queue-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border, #e4e2ef); }
+.operation-grid .queue-row:last-child { border-bottom: 0; }
+.operation-grid .queue-row span { font-size: .875rem; }
+.panel-head h2 { display: flex; align-items: center; gap: 8px; }
+.panel-head h2 svg { width: 20px; height: 20px; color: #7719b7; }
+.rider-list { display: grid; }
+.rider-line { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #ece9f3; }
+.rider-avatar { flex: 0 0 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #6a19a8; background: #f0e1ff; }
+.rider-avatar svg { width: 20px; height: 20px; }
+.rider-details { display: grid; gap: 3px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.rider-details span { color: #665f78; font-size: .8rem; }
+.rider-online { color: #087638; background: #dff5e7; border-radius: 999px; font-size: .72rem; font-weight: 700; padding: 5px 8px; white-space: nowrap; }
+.rider-online::before { content: '●'; margin-right: 4px; font-size: .6rem; }
+.rider-summary { display: grid; gap: 8px; color: #615574; font-size: .8rem; padding-top: 14px; }
+.rider-progress { height: 6px; background: #e7def2; overflow: hidden; border-radius: 999px; }
+.rider-progress i { display: block; height: 100%; background: linear-gradient(90deg, #7513bb, #a63ee7); border-radius: inherit; }
+@media (max-width: 480px) {
+  .rider-line { flex-wrap: wrap; }
+  .rider-online { margin-left: 46px; }
+}
+
+.queue-status { padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+.queue-status.orange { color: #9b4900; background: #ffead5; }
+.queue-status.blue { color: #075cb6; background: #dfedff; }
+.queue-status.purple { color: #7622ae; background: #f0e0ff; }

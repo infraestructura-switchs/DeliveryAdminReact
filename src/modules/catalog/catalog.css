@@ -1,0 +1,51 @@
+.catalog-images,.catalog-current-images {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.catalog-images img {width:56px;height:56px;object-fit:contain;border-radius:.4rem;background:#f4f6f8}
+.catalog-current-images {margin-top:1rem}
+.catalog-page .admin-table-scroll td {vertical-align:middle}
+
+.catalog-details {display:grid;gap:1rem;margin-top:1.5rem;padding:1rem;border:1px solid var(--line);border-radius:12px;min-width:0}
+.catalog-details h3 {margin:0}
+.catalog-details > .form-grid {align-items:end;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.catalog-details > .button {justify-self:start}
+@media (max-width:600px) {
+  .catalog-details {padding:.75rem}
+  .catalog-details > .form-grid {grid-template-columns:minmax(0,1fr)}
+  .catalog-details .button {white-space:normal}
+}
+
+.catalog-page .rates-panel {border-radius:16px;box-shadow:0 5px 20px rgba(36,24,72,.06)}
+.catalog-page .rates-panel h2 {font-size:1.5rem;letter-spacing:-.025em;margin:0 0 1.25rem}
+.catalog-page .catalog-main-fields {align-items:start;gap:1rem 1.25rem}
+.catalog-section-title {grid-column:1/-1;font-size:1.05rem;margin:.25rem 0 0;color:var(--text,#28213e);padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.catalog-page .form-field {font-size:.9rem;gap:.45rem}
+.catalog-page .form-field textarea {width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;padding:.65rem;font:inherit;background:var(--surface);color:inherit;resize:vertical}
+.catalog-page .form-field input,.catalog-page .form-field select {min-height:44px;min-width:0}
+.catalog-page .form-field input:focus-visible,.catalog-page .form-field select:focus-visible,.catalog-page .form-field textarea:focus-visible {outline:2px solid #7912c8;outline-offset:2px}
+.catalog-details {background:rgba(121,18,200,.035);gap:1rem;padding:1.25rem}
+.catalog-details h3 {font-size:1.05rem}
+.catalog-details > .form-grid {gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.catalog-details > .form-grid .button {justify-self:start;align-self:end}
+.catalog-page .catalog-current-images {padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.catalog-page .rates-controls {margin-bottom:1rem}
+.catalog-page .admin-table-scroll {border:1px solid var(--line);border-radius:12px}
+.catalog-page .admin-table-scroll th {background:#f4effb;color:#453161}
+.catalog-page .admin-table-scroll td {padding:.8rem .7rem}
+.catalog-page details summary {cursor:pointer;color:#6815a6;font-weight:600}
+.catalog-page details ul {padding-left:1.2rem;line-height:1.6}
+@media(max-width:600px) {
+ .catalog-page .rates-panel {padding:1rem;border-radius:12px}
+ .catalog-page .catalog-main-fields {grid-template-columns:minmax(0,1fr)}
+ .catalog-details > .form-grid {grid-template-columns:minmax(0,1fr)}
+ .catalog-page .form-actions .button {flex:1}
+}
+/* Product editing follows the same CHASQUI card hierarchy as the order form. */
+.catalog-main-fields:has(.catalog-form-card) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.catalog-form-card { min-width: 0; padding: 1.15rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface, #fff); box-shadow: 0 3px 12px #30204b0a; display: grid; gap: .9rem; }
+.catalog-form-card h3 { margin: 0; padding-bottom: .6rem; border-bottom: 1px solid var(--line); color: var(--text, #28213e); }
+.catalog-form-card .form-grid { margin: 0; border: 0; }
+.catalog-form-card small { color: var(--muted, #655b72); line-height: 1.5; }
+.catalog-details:has(.catalog-form-card) { background: none; border: 0; padding: 0; }
+.catalog-gallery label:has(input[type=file]) { padding: .8rem; border: 1px dashed #a694bd; border-radius: 10px; background: #f8f5fc; min-width: 0; }
+.catalog-gallery input[type=file] { max-width: 100%; height: auto; min-height: 44px; color: #453653; font-size: .875rem; }
+.catalog-gallery input[type=file]::file-selector-button { border: 0; border-radius: 8px; padding: .65rem .9rem; background: #6825a6; color: white; font-weight: 600; margin-right: .6rem; cursor: pointer; }
+@media (max-width: 640px) { .catalog-form-card { padding: .8rem; } .catalog-gallery input[type=file] { width: 100%; } }

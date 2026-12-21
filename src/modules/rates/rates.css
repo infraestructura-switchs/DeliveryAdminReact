@@ -1,0 +1,26 @@
+.rates-page { min-width: 0; }
+.rates-panel { margin-top: 18px; }
+.rates-controls, .rates-pagination, .rates-pagination > div, .rate-actions { display: flex; align-items: center; gap: 10px; }
+.rates-controls, .rates-pagination { justify-content: space-between; flex-wrap: wrap; margin: 12px 0; }
+.rates-controls label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.rates-controls input, .rates-controls select, .rates-pagination button, .rate-actions button { border: 1px solid #d9d1e5; border-radius: 7px; background: white; padding: 7px 9px; }
+.rates-page button:disabled { cursor: not-allowed; opacity: .65; }
+.rates-pagination { font-size: 13px; }
+
+@media (max-width: 700px) {
+  .rates-page .rate-actions,
+  .rates-page .rates-controls,
+  .rates-page .dashboard-head .rate-actions {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .rates-page .dashboard-head > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+.templates-list .templates-table-scroll, .templates-list > p { margin-top: 16px; }
+.templates-list .form-grid + div, .templates-list .form-grid + p { margin-top: 16px; }
+.template-image-empty { display:inline-flex; align-items:center; gap:8px; color:#536563; }

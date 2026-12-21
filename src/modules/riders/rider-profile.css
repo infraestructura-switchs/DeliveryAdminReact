@@ -1,0 +1,10 @@
+.rider-profile-form { display: grid; gap: 1rem; }
+.profile-card { min-width: 0; margin: 0; padding: 1rem 1.25rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.profile-card legend { padding: .25rem .55rem; color: var(--purple-deep); background: var(--surface); border-radius: 7px; font-size: 1rem; font-weight: 700; }
+.profile-card label { display: grid; align-content: start; gap: .45rem; min-width: 0; color: #403657; font-size: .9rem; font-weight: 600; }
+.profile-card input, .profile-card select, .profile-card textarea { width: 100%; min-width: 0; min-height: 44px; padding: .6rem .75rem; border: 1px solid #d9d1e5; border-radius: 10px; background: #fff; color: #29243e; font: inherit; font-weight: 400; }
+.profile-card textarea { min-height: 88px; resize: vertical; }
+.profile-card small { color: #655c76; font-weight: 400; }
+.profile-wide { grid-column: 1 / -1; }
+.rider-profile-form .form-actions { margin-top: 0; }
+@media (max-width: 600px) { .profile-card { padding: .75rem; } }

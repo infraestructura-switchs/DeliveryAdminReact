@@ -1,0 +1,16 @@
+.catalog-import-panel { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; gap: 1rem; margin-top: 1rem; }
+.catalog-import-panel h2, .catalog-import-panel p { margin: 0; }
+.catalog-import-panel h2 { display: flex; align-items: center; gap: .6rem; font-size: 1.15rem; }
+.catalog-import-panel .button { justify-self: start; }
+.catalog-import-panel .button svg { width: 17px; height: 17px; }
+.catalog-import-upload { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.catalog-import-upload label { position: relative; display: grid; gap: .45rem; min-width: 0; max-width: 100%; font-weight: 600; }
+.catalog-import-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.catalog-file-control { display: flex; align-items: center; gap: .6rem; min-width: 0; max-width: 100%; box-sizing: border-box;
+  border: 1px solid var(--line); border-radius: 9px; padding: .3rem; font-weight: 400; background: white; }
+.catalog-file-control span:first-child { flex: none; border-radius: 7px; padding: .55rem .7rem; color: #572180; background: #f0e8f9; font-weight: 600; }
+.catalog-file-control span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-import-upload label:focus-within .catalog-file-control { outline: 2px solid #7420ad; outline-offset: 2px; }
+.catalog-import-results { overflow-x: auto; }
+.catalog-import-results table { width: 100%; border-collapse: collapse; text-align: left; }
+.catalog-import-results th, .catalog-import-results td { padding: .75rem; border-bottom: 1px solid var(--line); }
