@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router';
 import { useAuth } from '../../shared/auth';
 import { AdminTable, type TableColumn } from '../../shared/ui/AdminTable';
 import { ConfirmAction, FormField, Notice } from '../../shared/forms/FormControls';
+import { canManageCatalog } from '../../app/catalog-permissions';
 import { catalogApi, catalogImage, type CatalogForm, type CatalogKind, type CatalogOptions, type CatalogRow } from '../../services/catalog-api';
 import '../../shared/forms/forms.css';
 import '../rates/rates.css';
@@ -62,7 +63,8 @@ export default function CatalogScreen({kind}:{kind:CatalogKind}) {
   const [page,setPage]=useState(0);
   const edit=params.get('editar');
   const creating=params.get('nuevo')==='1';
-  const editing=creating||!!edit;
+  const mayManage=canManageCatalog(session?.role,kind);
+  const editing=mayManage&&(creating||!!edit);
   const current=rows.find(r=>String(r.id)===edit);
   async function refresh() {
     const [r,o]=await Promise.all([catalogApi.list(kind),kind==='timeslots'?Promise.resolve(options):catalogApi.options()]);
@@ -90,7 +92,7 @@ export default function CatalogScreen({kind}:{kind:CatalogKind}) {
   }
   function close(){setParams({});setError('');}
   async function save(e:React.FormEvent) {
-    if (reviewReadOnly) return;
+    if (reviewReadOnly || !mayManage) return;
     e.preventDefault();if(!session||busy||(edit&&!current))return;
     setBusy(true);setError('');setNotice('');
     try {
@@ -103,7 +105,7 @@ export default function CatalogScreen({kind}:{kind:CatalogKind}) {
     finally{setBusy(false);}
   }
   async function remove(){
-    if(!session||!deleting||busy)return;
+    if(!session||!mayManage||!deleting||busy)return;
     setBusy(true);setError('');setNotice('');
     try{await catalogApi.remove(kind,deleting.id,session.csrf);await refresh();setDeleting(null);setNotice('Registro eliminado.');}
     catch{setDeleting(null);setError('No se pudo eliminar. El registro puede tener dependencias.');}
@@ -128,7 +130,7 @@ export default function CatalogScreen({kind}:{kind:CatalogKind}) {
       {d.variant_id!=null?' · Presentación '+String(d.variant_id):''}
     </li>)}</ul>:<p>Sin descuentos registrados.</p>}
   </details>});
-  if(session?.role===1)columns.push({key:'actions',label:'Acciones',render:r=><div className="rate-actions">
+  if(mayManage)columns.push({key:'actions',label:'Acciones',render:r=><div className="rate-actions">
     <button className="button small" onClick={()=>{setNotice('');setError('');setParams({editar:String(r.id)});}}>Editar</button>
     <button className="button small" onClick={()=>{setNotice('');setError('');setDeleting(r);}}>Eliminar</button></div>});
   const filtered=useMemo(()=>{
@@ -154,8 +156,9 @@ export default function CatalogScreen({kind}:{kind:CatalogKind}) {
   const lastPage=Math.max(0,Math.ceil(filtered.length/10)-1),pageIndex=Math.min(page,lastPage);
   return <section className="rates-page catalog-page">
     <div className="dashboard-head"><div><span className="eyebrow">Catálogo</span><h1>{titles[kind]}</h1></div>
-      {!editing&&kind!=='timeslots'&&(session?.role===1||session?.role===2)&&<button className="button primary" onClick={()=>{setNotice('');setError('');setParams({nuevo:'1'});}}>Nuevo</button>}
+      {!editing&&kind!=='timeslots'&&mayManage&&<button className="button primary" onClick={()=>{setNotice('');setError('');setParams({nuevo:'1'});}}>Nuevo</button>}
     </div>
+    {!mayManage&&(creating||!!edit)&&<Notice error>No tienes permiso para modificar este registro.</Notice>}
     {error&&<Notice error>{error}</Notice>}{notice&&<Notice>{notice}</Notice>}
     {editing?<form className="panel rates-panel" onSubmit={save} key={kind+(edit??'new')}>{reviewReadOnly && <Notice>Entorno de revisión en solo lectura. Los cambios no se guardarán.</Notice>}
       <h2>{edit?'Editar':'Nuevo'} {singular[kind]}</h2>

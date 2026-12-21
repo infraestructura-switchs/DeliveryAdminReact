@@ -30,6 +30,7 @@ for (const page of ['recharge_deliveryboy','reports', 'commission_report', 'cash
   known.set('/pantallas/' + page, page + '.php');
 }
 export function canNavigate(role: AdminRole, path: string) {
+  if (role !== 1 && ['/pantallas/product', '/pantallas/import'].includes(path)) return false
   const href = known.get(path)
   const rule: { full: boolean; pages: string[]; home: string } | undefined = policy[String(role) as keyof typeof policy]
   return !!href && !!rule && (rule.full || rule.pages.includes(href))

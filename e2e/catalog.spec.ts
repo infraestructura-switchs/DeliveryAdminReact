@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
 
+test.beforeEach(async ({page}) => {
+  await page.route('**/api/**', route => route.fulfill({status:404, json:{}}));
+});
+
 for (const group of [
   {route:'categorylist',kind:'categories',field:'Nombre de categoría',key:'catname'},
   {route:'subcategorylist',kind:'subcategories',field:'Nombre de subcategoría',key:'name'},
@@ -48,7 +52,7 @@ for(const role of [2,3,4] as const) {
     await page.goto('/pantallas/categorylist');
     if(role===2) {
       await expect(page.getByRole('button',{name:'Nuevo',exact:true})).toBeVisible();
-      await expect(page.getByRole('button',{name:'Editar'})).toHaveCount(0);
+      await expect(page.getByRole('button',{name:'Editar'})).toHaveCount(1);
     } else await expect(page.getByRole('heading',{name:'Acceso denegado'})).toBeVisible();
   });
 }
@@ -80,4 +84,21 @@ test('producto conserva presentaciones y descuentos al guardar',async({page})=>{
   await expect(page.getByText('Registro guardado.')).toBeVisible();
   expect(JSON.parse(payload?.variants??'[]')).toMatchObject([{label:'Unidad',price:'7.25',qty_on_hand:'8'}]);
   expect(JSON.parse(payload?.discounts??'[]')).toMatchObject([{percent:'12'}]);
+});
+
+
+test('rol 2 consulta productos y aliados sin acciones de escritura de producto',async({page})=>{
+  await page.route('**/api/session',r=>r.fulfill({json:{role:2,csrf:'test-only',expiresAt:Date.now()+3600000}}));
+  await page.route('**/api/catalog/**',r=>r.fulfill({json:new URL(r.request().url()).pathname.endsWith('/options')
+    ?{categories:[],subcategories:[],allies:[]}: [{id:1,serial:1,pname:'Producto sintético'}]}));
+  await page.goto('/pantallas/productlist');
+  await expect(page.getByRole('heading',{name:'Productos'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Nuevo',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Editar',exact:true})).toHaveCount(0);
+  for(const path of ['/pantallas/product','/pantallas/import','/pantallas/tlist']){
+    await page.goto(path);
+    await expect(page.getByRole('heading',{name:'Acceso denegado'})).toBeVisible();
+  }
+  await page.goto('/pantallas/productlist?nuevo=1');
+  await expect(page.getByRole('button',{name:'Guardar',exact:true})).toHaveCount(0);
 });
