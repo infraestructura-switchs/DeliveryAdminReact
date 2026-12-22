@@ -110,7 +110,10 @@ export default function CoverageScreen({ kind }: { kind: CoverageKind }) {
       {canDelete && <button className="button small" onClick={() => setDeleting(r)}>Eliminar</button>}
     </div> });
   const input = (key: string, type = 'text', required = true) =>
-    <input type={type} step={type === 'number' ? 'any' : undefined} required={required}
+    <input type={type} step={key === 'baseValue' ? '0.01' : key === 'additional' ? '0.000001' : type === 'number' ? 'any' : undefined}
+      min={key === 'endDate' ? form.startDate || undefined : ['baseValue', 'additional'].includes(key) ? '0' : undefined}
+      max={key === 'baseValue' ? '99999999.99' : key === 'additional' ? '99999999999999.999999' : undefined}
+      required={required}
       value={form[key] ?? ''} onChange={e => change(key, e.target.value)} />;
   const selector = (key: string) => <select required value={form[key] ?? ''} onChange={e => change(key, e.target.value)}>
     <option value="">Seleccione</option>{options.map(o => <option key={o.id} value={o.id}>{o.name}</option>)}

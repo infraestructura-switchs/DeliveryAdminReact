@@ -53,12 +53,23 @@ test('CRUD visual de tarifas y confirmación', async ({ page }) => {
   await page.getByRole('alertdialog').getByRole('button', { name: 'Eliminar' }).click();
   await expect(page.getByText('No hay registros disponibles.')).toBeVisible();
 });
-test('rol 3 conserva lista sin acciones visibles', async ({ page }) => {
+test('rol 3 puede crear tarifa y conserva restricciones por fila', async ({ page }) => {
   await fixture(page, 3);
   await page.goto('/pantallas/rate_city_list');
   await expect(page.locator('.admin-table tbody tr')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Editar' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Nueva tarifa' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Eliminar' })).toHaveCount(0);
+  await page.getByRole('button', {name:'Nueva tarifa'}).click();
+  await page.getByLabel('Valor base').fill('-1');
+  expect(await page.getByLabel('Valor base').evaluate(e => (e as HTMLInputElement).validity.rangeUnderflow)).toBe(true);
+  await page.getByLabel('Valor base').fill('0');
+  await page.getByLabel('Fecha inicio').fill('2091-01-02');
+  await page.getByLabel('Fecha fin').fill('2091-01-01');
+  expect(await page.getByLabel('Fecha fin').evaluate(e => (e as HTMLInputElement).validity.rangeUnderflow)).toBe(true);
+  await page.getByLabel('Fecha fin').fill('2091-01-02');
+  await page.getByLabel('Ciudad', {exact:true}).selectOption('1');
+  await page.getByRole('button',{name:'Guardar'}).click();
+  await expect(page.locator('.admin-table tbody tr')).toHaveCount(2);
 });
 test('capturas de tablero y tarifas en escritorio y móvil', async ({ page }) => {
   await fixture(page);

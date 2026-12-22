@@ -105,17 +105,17 @@ export default function CityRates() {
   const change = (key: keyof RateForm, value: string) => setForm(old => ({ ...old, [key]: value }));
   return <section className="rates-page">
     <div className="dashboard-head"><div><span className="eyebrow">Administración</span><h1>Tarifas por ciudad</h1></div>
-      {!formOpen && session?.role === 1 && <button className="button primary" onClick={() => setParams({ nuevo: '1' })}>Nueva tarifa</button>}
+      {!formOpen && (session?.role === 1 || session?.role === 3) && <button className="button primary" onClick={() => setParams({ nuevo: '1' })}>Nueva tarifa</button>}
     </div>
     {state === 'loading' && <Notice>Cargando tarifas…</Notice>}
     {state === 'error' && <><Notice error>No se pudieron cargar las tarifas.</Notice><button className="button" onClick={() => setAttempt(n => n + 1)}>Reintentar</button></>}
     {state === 'ready' && formOpen && <form className="panel rates-panel" onSubmit={save}>
       <h2>{editing ? 'Editar tarifa por ciudad' : 'Nueva tarifa por ciudad'}</h2>
       <div className="form-grid">
-        <FormField label="Valor base"><input type="number" step="any" required value={form.baseValue} onChange={e => change('baseValue', e.target.value)} /></FormField>
-        <FormField label="Adicional"><input type="number" step="any" value={form.additional} onChange={e => change('additional', e.target.value)} /></FormField>
+        <FormField label="Valor base"><input type="number" min="0" max="99999999.99" step="0.01" required value={form.baseValue} onChange={e => change('baseValue', e.target.value)} /></FormField>
+        <FormField label="Adicional"><input type="number" min="0" max="99999999999999.999999" step="0.000001" value={form.additional} onChange={e => change('additional', e.target.value)} /></FormField>
         <FormField label="Fecha inicio"><input type="date" required value={form.startDate} onChange={e => change('startDate', e.target.value)} /></FormField>
-        <FormField label="Fecha fin"><input type="date" required value={form.endDate} onChange={e => change('endDate', e.target.value)} /></FormField>
+        <FormField label="Fecha fin"><input type="date" min={form.startDate || undefined} required value={form.endDate} onChange={e => change('endDate', e.target.value)} /></FormField>
         <FormField label="Ciudad"><select required value={form.cityId} onChange={e => change('cityId', e.target.value)}>
           <option value="">Seleccionar ciudad</option>{cities.map(c => <option key={c.id} value={c.id}>{c.city_name}</option>)}
         </select></FormField>
