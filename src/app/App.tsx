@@ -7,6 +7,7 @@ import { Bike, ChevronDown, ClipboardList, Handshake, House, Languages, MapPin, 
 import { LanguageProvider, useLanguage } from '../shared/language'
 import { AuthProvider, useAuth } from '../shared/auth'
 import { ApiError } from '../services/admin-api'
+import { ApiDiagnostic } from '../shared/forms/ApiDiagnostic'
 import { pqrApi } from '../services/pqr-api'
 import { canNavigate, homePath, safeReturn } from './access-policy'
 import { roleNavigation, screenLabel, screenPath } from './navigation'
@@ -88,7 +89,7 @@ function Topbar({ toggle }: { toggle: () => void }) {
   const { language, setLanguage, t } = useLanguage()
   const { session, logout } = useAuth()
   const navigate = useNavigate()
-  const [logoutError, setLogoutError] = useState(false)
+  const [logoutError, setLogoutError] = useState<{ cause: unknown } | null>(null)
   const [accountOpen, setAccountOpen] = useState(false)
   const [languageOpen, setLanguageOpen] = useState(false)
   const [menuQuery,setMenuQuery] = useState('')
@@ -115,8 +116,8 @@ function Topbar({ toggle }: { toggle: () => void }) {
       </div>
       <span className="tool-divider" />
       <div className="account-wrap"><button className="account-button" type="button" aria-expanded={accountOpen} onClick={() => { setAccountOpen(!accountOpen); setLanguageOpen(false) }}><span className="account-avatar"><UserRound /></span><span>Perfil</span><ChevronDown /></button>
-        {accountOpen && <div className="popover account-popover">{session ? <>{account.filter(([, href]) => canNavigate(session.role, screenPath(href))).map(([label, href]) => <Link key={href} to={screenPath(href)} onClick={() => setAccountOpen(false)}>{t(label)}</Link>)}<button onClick={() => { void logout().then(() => { setAccountOpen(false); setLogoutError(false); navigate('/acceso') }).catch(() => setLogoutError(true)) }}>{t('Cerrar sesión')}</button></> : <Link to="/acceso" onClick={() => setAccountOpen(false)}>{t('Iniciar sesión')}</Link>}</div>}
-        {logoutError && <p role="alert">No se pudo cerrar la sesión.</p>}
+        {accountOpen && <div className="popover account-popover">{session ? <>{account.filter(([, href]) => canNavigate(session.role, screenPath(href))).map(([label, href]) => <Link key={href} to={screenPath(href)} onClick={() => setAccountOpen(false)}>{t(label)}</Link>)}<button onClick={() => { void logout().then(() => { setAccountOpen(false); setLogoutError(null); navigate('/acceso') }).catch((cause: unknown) => setLogoutError({ cause })) }}>{t('Cerrar sesión')}</button></> : <Link to="/acceso" onClick={() => setAccountOpen(false)}>{t('Iniciar sesión')}</Link>}</div>}
+        {logoutError && <p role="alert">No se pudo cerrar la sesión.<ApiDiagnostic cause={logoutError.cause} /></p>}
       </div>
     </div>
   </header>
@@ -128,18 +129,21 @@ function LoginPage() {
   const { search } = useLocation()
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<{ message: string; cause: unknown } | null>(null)
   return <main className="login-page"><section className="login-card" aria-labelledby="login-title">
     <img src="/chasqui-logo.png" alt="CHASQUI" /><h1 id="login-title">{t('Iniciar sesión')}</h1>
     {unavailable && <p role="alert">El servicio de acceso no está disponible.</p>}
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert">{error.message}<ApiDiagnostic cause={error.cause} /></p>}
     <form onSubmit={e => {
       e.preventDefault()
       const data = new FormData(e.currentTarget)
-      setBusy(true); setError('')
+      setBusy(true); setError(null)
       void login(String(data.get('username')), String(data.get('password'))).then(result => {
         navigate(safeReturn(new URLSearchParams(search).get('volver'), result.role), { replace: true })
-      }).catch((cause: unknown) => setError(cause instanceof ApiError && cause.status === 401 ? 'Credenciales inválidas.' : 'No se pudo iniciar sesión.'))
+      }).catch((cause: unknown) => setError({
+        message: cause instanceof ApiError && cause.status === 401 ? 'Credenciales inválidas.' : 'No se pudo iniciar sesión.',
+        cause,
+      }))
         .finally(() => setBusy(false))
     }}>
       <label>{t('Correo Electrónico')}<input name="username" type="text" autoComplete="username" required /></label>

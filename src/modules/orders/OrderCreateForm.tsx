@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ClipboardList, CreditCard, Package, UserRound } from 'lucide-react';
 import { FormField, Notice } from '../../shared/forms/FormControls';
+import { ApiDiagnostic } from '../../shared/forms/ApiDiagnostic';
 import { Panel } from '../../shared/ui/Panel';
 import { useAuth } from '../../shared/auth';
 import { ordersApi, type OrderOptions } from '../../services/orders-api';
@@ -62,6 +63,7 @@ export function OrderCreateForm() {
   const [addressId,setAddressId]=useState(''),[paymentId,setPaymentId]=useState('');
   const [date,setDate]=useState(''),[time,setTime]=useState(''),[timing,setTiming]=useState('on_delivery');
   const [saveState,setSaveState]=useState<'idle'|'saving'|'uncertain'|'saved'>('idle');
+  const [saveError,setSaveError]=useState<unknown>();
   const [lines,setLines]=useState<{product:string;variant:string;qty:number}[]>([]);
   const [selectedProduct,setSelectedProduct]=useState('');
   const [quoteSource,setQuoteSource]=useState(''),[quotePending,setQuotePending]=useState(false);
@@ -102,7 +104,7 @@ export function OrderCreateForm() {
       await ordersApi.create({clientId:client,addressId,paymentId,areaId:area,date,time,timing,tax:Number(tax),delivery:Number(fee),
         lines:lines.map(l=>({productId:l.product,variant:l.variant,quantity:l.qty}))},session.csrf);
       setSaveState('saved');
-    } catch {setSaveState('uncertain');}
+    } catch (cause) {setSaveError(cause);setSaveState('uncertain');}
   }
   return <section className="order-create">
     <div className="dashboard-head"><div><span className="eyebrow">Pedidos</span><h1>Nuevo pedido</h1></div>
@@ -154,7 +156,7 @@ export function OrderCreateForm() {
         <div className="order-field"><span>Total</span><output className="order-total" aria-label="Total del pedido">{total===null?'—':money(total)}</output></div>
         {!options.canCreate&&<p className="order-hint">El guardado no está disponible en este entorno.</p>}
         {saveState==='saved'&&<Notice>Pedido guardado. <Link to="/pantallas/order">Ver cola</Link></Notice>}
-        {saveState==='uncertain'&&<Notice error>No se pudo confirmar el resultado. Revisa la cola antes de intentar de nuevo.</Notice>}
+        {saveState==='uncertain'&&<Notice error>No se pudo confirmar el resultado. Revisa la cola antes de intentar de nuevo.<ApiDiagnostic cause={saveError} /></Notice>}
         <button className="button primary" type="submit" disabled={reviewReadOnly || (!options.canCreate||!lines.length||saveState!=='idle'||quotePending)}>Guardar pedido</button>
       </Panel>
     </form>}

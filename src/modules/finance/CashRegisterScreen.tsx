@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router';
 import { request } from '../../services/admin-api';
 import { useAuth } from '../../shared/auth';
 import { DateField, FilterBar } from '../../shared/forms/FormControls';
+import { ApiDiagnostic } from '../../shared/forms/ApiDiagnostic';
 import './cash-register.css';
 
 type CashSession = { id: string | null; riderId: string | null; riderName: string | null; status: string | null; openedAt: string | null; closedAt: string | null; openingFloat: number | null; expectedCash: number | null; countedCash: number | null; discrepancy: number | null; closingNote: string | null };
@@ -32,6 +33,7 @@ export function CashRegisterScreen({ detail = false }: { detail?: boolean }) {
   const [record, setRecord] = useState<CashDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [operationError, setOperationError] = useState<{ sessionId: string; cause: unknown } | null>(null);
   const [capabilities, setCapabilities] = useState({ canApprove: false, canHandover: false });
   const [note, setNote] = useState('');
   const [revision, setRevision] = useState(0);
@@ -56,12 +58,12 @@ export function CashRegisterScreen({ detail = false }: { detail?: boolean }) {
   }, [detail, id, submitted, revision]);
   async function operate(path: string, body: Record<string, string>) {
     if (!session?.csrf || busy) return;
-    setBusy(true); setError('');
+    setBusy(true); setError(''); setOperationError(null);
     try {
       await request(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': session.csrf }, body: JSON.stringify(body) });
       setNote(''); setRevision(n => n + 1);
-    } catch {
-      setError('No se pudo confirmar la operación. Consulte el estado antes de repetirla.');
+    } catch (cause) {
+      setOperationError({ sessionId: id, cause });
       setRevision(n => n + 1);
     } finally { setBusy(false); }
   }
@@ -92,7 +94,9 @@ export function CashRegisterScreen({ detail = false }: { detail?: boolean }) {
       <DateField label="Fecha hasta" required value={filters.to} onChange={e => setFilters({ ...filters, to: e.target.value })} />
       <button className="button primary" type="submit">Consultar</button>
     </FilterBar>}
-    {error && <p role="alert">{error}</p>}{loading && <p role="status">Cargando cajas…</p>}
+    {error && <p role="alert">{error}</p>}
+    {detail && operationError?.sessionId === id && <p role="alert">No se pudo confirmar la operación. Consulte el estado antes de repetirla.<ApiDiagnostic cause={operationError.cause} /></p>}
+    {loading && <p role="status">Cargando cajas…</p>}
     {!loading && !detail && list && <div className="admin-table-scroll panel" role="region" aria-label="Turnos de caja" tabIndex={0}><table className="admin-table"><thead><tr>
       <th>Identificador</th><th>Repartidor</th><th>Estado</th><th>Apertura</th><th>Fondo inicial</th><th>Efectivo esperado</th><th>Efectivo contado</th><th>Diferencia</th><th>Acción</th>
     </tr></thead><tbody>{list.sessions.length === 0 ? <tr><td colSpan={9}>No hay cajas en este intervalo.</td></tr> : list.sessions.map(s => <tr key={s.id}>
